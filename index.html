@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<index.htmlhtml lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JazzEdu | Belajar Santai ala Jazz</title>
+    
+    <!-- Menggunakan Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Elegan) & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi warna kustom Tailwind untuk tema Jazz Classic -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jazz: {
+                            gold: '#d4af37',     /* Warna Instrumen Kuningan */
+                            midnight: '#1a1a1a', /* Background Gelap */
+                            espresso: '#3d2b1f', /* Warna Cokelat Kopi */
+                            paper: '#f5f5dc',    /* Warna Kertas Musik Lama */
+                            accent: '#8b0000'    /* Merah Beludru */
+                        }
+                    },
+                    fontFamily: {
+                        header: ['Playfair Display', 'serif'],
+                        body: ['Montserrat', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'jazz': '4px 4px 15px rgba(0,0,0,0.3)',
+                        'gold-glow': '0px 0px 15px rgba(212, 175, 55, 0.4)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #1a1a1a;
+            /* Efek tekstur kertas tua/grainy */
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: slideUp 0.6s ease-out; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animasi Piringan Hitam Berputar */
+        .vinyl-spin {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        #vinyl-progress {
+            transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .jazz-card {
+            background: linear-gradient(145deg, #f5f5dc, #e8e8d0);
+            border-left: 8px solid #d4af37;
+        }
+    </style>
+</head>
+<body class="font-body text-jazz-midnight min-h-screen flex flex-col items-center p-4 sm:p-8">
+
+    <!-- HEADER & NAVIGASI -->
+    <header class="w-full max-w-4xl bg-jazz-espresso text-jazz-paper border-b-4 border-jazz-gold shadow-jazz rounded-t-3xl p-8 text-center relative overflow-hidden">
+        <!-- Dekorasi Not Balok -->
+        <div class="absolute top-2 left-4 opacity-20 text-4xl">♫</div>
+        <div class="absolute bottom-2 right-4 opacity-20 text-4xl">🎷</div>
+        
+        <h1 class="font-header text-5xl sm:text-6xl mb-2 tracking-tight text-jazz-gold">JazzEdu</h1>
+        <p class="font-medium text-lg italic opacity-90">Smooth Learning with Hikari 8A1</p>
+        
+        <!-- Tombol Navigasi -->
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <button onclick="switchTab('recount')" class="px-6 py-2 bg-jazz-gold text-jazz-midnight font-bold rounded-full hover:bg-white transition-all shadow-gold-glow">
+                🎹 Recount Text
+            </button>
+            <button onclick="switchTab('pancasila')" class="px-6 py-2 bg-jazz-gold text-jazz-midnight font-bold rounded-full hover:bg-white transition-all shadow-gold-glow">
+                🎻 Pancasila
+            </button>
+            <button onclick="switchTab('quiz')" class="px-6 py-2 bg-jazz-accent text-white font-bold rounded-full hover:scale-105 transition-all shadow-jazz">
+                🎙️ Music Quiz
+            </button>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="w-full max-w-4xl bg-jazz-paper p-6 sm:p-10 shadow-2xl rounded-b-3xl border-x-2 border-b-2 border-gray-300">
+
+        <!-- MATERI: RECOUNT TEXT -->
+        <section id="recount" class="tab-content active">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="h-1 flex-grow bg-jazz-gold"></div>
+                <h2 class="font-header text-4xl text-jazz-espresso">Recount Text</h2>
+                <div class="h-1 flex-grow bg-jazz-gold"></div>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="jazz-card p-6 rounded-r-xl shadow-md">
+                    <h3 class="font-bold text-2xl text-jazz-accent mb-2">What is it?</h3>
+                    <p class="leading-relaxed">Sama seperti improvisasi dalam Jazz yang menceritakan sebuah perjalanan, <strong>Recount Text</strong> menceritakan kembali peristiwa masa lalu secara berurutan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-5 bg-white border border-gray-200 rounded-lg italic border-l-4 border-jazz-gold">
+                        <span class="font-bold block text-jazz-gold mb-1">Generic Structure:</span>
+                        1. Orientation (Pengenalan)<br>
+                        2. Events (Inti Cerita)<br>
+                        3. Re-orientation (Penutup)
+                    </div>
+                    <div class="p-5 bg-white border border-gray-200 rounded-lg italic border-l-4 border-jazz-gold">
+                        <span class="font-bold block text-jazz-gold mb-1">Language Features:</span>
+                        • Past Tense (V2)<br>
+                        • Time Connectives (Then, After that)<br>
+                        • Adverbs of Time
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERI: PANCASILA -->
+        <section id="pancasila" class="tab-content">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="h-1 flex-grow bg-jazz-accent"></div>
+                <h2 class="font-header text-4xl text-jazz-espresso">Pancasila</h2>
+                <div class="h-1 flex-grow bg-jazz-accent"></div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="p-4 bg-white border-b-2 border-jazz-gold flex justify-between items-center group hover:bg-jazz-gold hover:text-white transition-colors duration-300">
+                    <div>
+                        <span class="font-bold text-xl block">Sila 1: Ketuhanan</span>
+                        <span class="text-sm italic">Simbol: Bintang Emas</span>
+                    </div>
+                    <div class="text-3xl opacity-30">✨</div>
+                </div>
+                <div class="p-4 bg-white border-b-2 border-jazz-gold flex justify-between items-center group hover:bg-jazz-gold hover:text-white transition-colors duration-300">
+                    <div>
+                        <span class="font-bold text-xl block">Sila 2: Kemanusiaan</span>
+                        <span class="text-sm italic">Simbol: Rantai</span>
+                    </div>
+                    <div class="text-3xl opacity-30">🔗</div>
+                </div>
+                <div class="p-4 bg-white border-b-2 border-jazz-gold flex justify-between items-center group hover:bg-jazz-gold hover:text-white transition-colors duration-300">
+                    <div>
+                        <span class="font-bold text-xl block">Sila 3: Persatuan</span>
+                        <span class="text-sm italic">Simbol: Pohon Beringin</span>
+                    </div>
+                    <div class="text-3xl opacity-30">🌳</div>
+                </div>
+                <div class="p-4 bg-white border-b-2 border-jazz-gold flex justify-between items-center group hover:bg-jazz-gold hover:text-white transition-colors duration-300">
+                    <div>
+                        <span class="font-bold text-xl block">Sila 4: Kerakyatan</span>
+                        <span class="text-sm italic">Simbol: Kepala Banteng</span>
+                    </div>
+                    <div class="text-3xl opacity-30">🐂</div>
+                </div>
+                <div class="p-4 bg-white border-b-2 border-jazz-gold flex justify-between items-center group hover:bg-jazz-gold hover:text-white transition-colors duration-300">
+                    <div>
+                        <span class="font-bold text-xl block">Sila 5: Keadilan</span>
+                        <span class="text-sm italic">Simbol: Padi & Kapas</span>
+                    </div>
+                    <div class="text-3xl opacity-30">🌾</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MINI-GAME QUIZ (JAZZ VERSION) -->
+        <section id="quiz" class="tab-content relative">
+            <div id="quiz-intro" class="text-center py-10">
+                <div class="text-6xl mb-6 vinyl-spin inline-block">💿</div>
+                <h2 class="font-header text-4xl text-jazz-accent mb-4">Vinyl Record Quiz</h2>
+                <p class="text-lg mb-8 italic">Putar piringan hitammu sampai ke akhir lagu dengan menjawab pertanyaan!</p>
+                <button onclick="startQuiz()" class="px-10 py-4 bg-jazz-midnight text-jazz-gold font-bold text-xl border-2 border-jazz-gold rounded-lg hover:bg-jazz-gold hover:text-jazz-midnight transition-all shadow-jazz">
+                    Play the Beat!
+                </button>
+            </div>
+
+            <div id="quiz-area" class="hidden">
+                <!-- Music Progress (Vinyl) -->
+                <div class="relative w-full h-12 bg-gray-300 rounded-full mb-10 overflow-hidden border-2 border-jazz-espresso">
+                    <div id="vinyl-progress" class="absolute top-1 left-0 text-4xl vinyl-spin">💿</div>
+                    <div class="absolute right-4 top-2 font-bold text-jazz-espresso opacity-30 italic">END OF SIDE A</div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border-2 border-jazz-gold mb-6 shadow-inner text-center">
+                    <h3 id="question-text" class="text-2xl font-semibold text-jazz-espresso">...</h3>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 gap-3">
+                    <!-- Tombol di-generate via JS -->
+                </div>
+
+                <p id="feedback" class="mt-6 text-center font-bold italic text-xl h-8"></p>
+            </div>
+
+            <div id="quiz-result" class="hidden text-center py-10">
+                <h2 class="font-header text-5xl text-jazz-gold mb-4">Performance Complete!</h2>
+                <p class="text-2xl mb-2">Final Score: <span id="final-score" class="text-jazz-accent font-bold">0</span></p>
+                <p id="result-message" class="text-lg italic mb-10 text-gray-600"></p>
+                <button onclick="startQuiz()" class="px-8 py-3 bg-jazz-espresso text-white rounded-full font-bold hover:bg-jazz-accent transition-all">
+                    Restart Session 🎙️
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-12 mb-8 text-center text-jazz-paper opacity-60">
+        <p class="font-header text-xl">Curated by Hikari (8A1)</p>
+        <p class="text-sm">© 2026 JazzEdu Production</p>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        const quizData = [
+            {
+                question: "Apa ciri kebahasaan yang paling khas dari Recount Text?",
+                options: ["Memakai Present Tense", "Memakai Past Tense (V2)", "Memakai Kalimat Perintah", "Memakai Future Tense"],
+                answer: 1
+            },
+            {
+                question: "Pancasila berasal dari bahasa Sanskerta. Apa arti dari 'Sila'?",
+                options: ["Dasar/Aturan", "Negara", "Kekuatan", "Rakyat"],
+                answer: 0
+            },
+            {
+                question: "Bagian penutup dalam Recount Text disebut...",
+                options: ["Orientation", "Events", "Improvisation", "Re-orientation"],
+                answer: 3
+            },
+            {
+                question: "Sila ke-4 Pancasila mengajarkan kita untuk mengutamakan...",
+                options: ["Kerja keras", "Musyawarah", "Ibadah", "Kesenian"],
+                answer: 1
+            },
+            {
+                question: "Which one is an action verb in Past Tense?",
+                options: ["Walks", "Walking", "Walked", "Will walk"],
+                answer: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let isAnswering = false;
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-area').classList.remove('hidden');
+            updateVinylPosition();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswering = false;
+            document.getElementById('feedback').innerText = "";
+            const currentQuiz = quizData[currentQuestionIndex];
+            document.getElementById('question-text').innerText = currentQuiz.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            currentQuiz.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-jazz-gold hover:bg-jazz-paper transition-all font-medium text-jazz-midnight shadow-sm";
+                btn.innerText = (index + 1) + ". " + option;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(idx, btn) {
+            if (isAnswering) return;
+            isAnswering = true;
+
+            const correctIdx = quizData[currentQuestionIndex].answer;
+            const fb = document.getElementById('feedback');
+
+            if (idx === correctIdx) {
+                btn.classList.add('bg-green-100', 'border-green-500');
+                fb.innerText = "Smooth! Jawaban Benar 🎶";
+                fb.className = "mt-6 text-center font-bold italic text-xl h-8 text-green-600";
+                score += 20;
+            } else {
+                btn.classList.add('bg-red-100', 'border-red-500');
+                fb.innerText = "Wrong beat! Jawaban: " + quizData[currentQuestionIndex].options[correctIdx];
+                fb.className = "mt-6 text-center font-bold italic text-xl h-8 text-red-700";
+            }
+
+            currentQuestionIndex++;
+            updateVinylPosition();
+
+            setTimeout(() => {
+                if (currentQuestionIndex < quizData.length) loadQuestion();
+                else showResult();
+            }, 2000);
+        }
+
+        function updateVinylPosition() {
+            const vinyl = document.getElementById('vinyl-progress');
+            const pos = (currentQuestionIndex / quizData.length) * 85;
+            vinyl.style.left = pos + "%";
+        }
+
+        function showResult() {
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+            
+            const msg = document.getElementById('result-message');
+            if(score === 100) msg.innerText = "You're a Jazz Legend! Semua benar! 🎷";
+            else if(score >= 60) msg.innerText = "Good session! Kamu punya ritme yang bagus. 🎹";
+            else msg.innerText = "Keep practicing! Yuk baca lagi materinya. 🎺";
+        }
+    </script>
+</body>
+</html>
